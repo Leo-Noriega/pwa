@@ -1,22 +1,12 @@
-// Elementos del DOM
 const pokemonGrid = document.getElementById('pokemon-grid');
 const loading = document.getElementById('loading');
 const prevBtn = document.getElementById('prev-btn');
 const nextBtn = document.getElementById('next-btn');
 
-// Variables
 let pagina = 0;
 const pokemonPorPagina = 10;
 
-// Mostrar/ocultar loading
-function mostrarLoading(mostrar) {
-    loading.className = mostrar ? 'text-center m-3' : 'text-center m-3 d-none';
-}
-
-// Obtener Pokemon
 async function obtenerPokemon(pagina) {
-    mostrarLoading(true);
-    
     try {
         const inicio = pagina * pokemonPorPagina;
         const url = `https://pokeapi.co/api/v2/pokemon?limit=${pokemonPorPagina}&offset=${inicio}`;
@@ -47,8 +37,6 @@ async function obtenerPokemon(pagina) {
         }
         
         pokemonGrid.innerHTML = html;
-        
-        // Habilitar/deshabilitar botones
         prevBtn.disabled = pagina === 0;
         nextBtn.disabled = !datos.next;
         
@@ -60,7 +48,6 @@ async function obtenerPokemon(pagina) {
     mostrarLoading(false);
 }
 
-// Eventos de botones
 prevBtn.onclick = () => {
     if (pagina > 0) {
         pagina--;
@@ -73,5 +60,4 @@ nextBtn.onclick = () => {
     obtenerPokemon(pagina);
 };
 
-// Cargar primera página
 obtenerPokemon(0);
